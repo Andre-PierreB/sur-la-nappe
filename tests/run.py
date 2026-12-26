@@ -75,6 +75,7 @@ async def main():
         check(await g.input_value("#fac") == "Moins de piment", "saisie effacée par un changement venu d'ailleurs")
         await g.evaluate("document.activeElement.blur()"); await g.wait_for_timeout(400)
         d = await g.evaluate("Object.values(__S.docs).find(d => d.t === 'Bar au tamarin')")
+        check(await g.inner_text("#facE") == "Enregistré.", "rien ne dit que la note est enregistrée")
         check(d["fac"] == "Moins de piment" and d["b"] == "Note de Hiske" and "Note de Hiske" in await g.inner_text(".in"), "note perdue")
         # photo
         await g.set_input_files("#photo", str(R / "icone-nappe-v1-512.png")); await g.wait_for_timeout(700)
