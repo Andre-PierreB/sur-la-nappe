@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sur la nappe</title>
+<!-- Sur la nappe — version 0.1. Voir README.md -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-nappe-v1-192.png"><link rel="apple-touch-icon" href="icone-nappe-v1-180.png">
+<meta name="apple-mobile-web-app-title" content="Sur la nappe"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Work+Sans:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#201e22);--ink:light-dark(#2a2725,#f0ece6);--soft:light-dark(#655f5a,#b5aca5);--line:light-dark(#e6e0da,#3d3a42);--sel:light-dark(#f7dcd8,#5a3431);--orange:light-dark(#b8501f,#f09a68);--plein:#b8501f;--rose:light-dark(#b8367a,#f08cbd)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Work Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,button,.rond{font-family:'Public Sans',system-ui,sans-serif}h1,h2{margin:0;line-height:1.15}
+button{font-size:16px;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+input,textarea{font:16px 'Work Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:10px;padding:10px 12px;width:100%}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tete{--c:light-dark(#d2453a55,#e0665a4d);background:linear-gradient(90deg,var(--c) 50%,#0000 0) 0 0/28px 28px,linear-gradient(var(--c) 50%,#0000 0) 0 0/28px 28px,var(--bg);padding:calc(26px + env(safe-area-inset-top)) max(16px,calc(50vw - 464px)) 34px;display:flex;align-items:center;gap:10px;
+ --m:radial-gradient(14px at 50% calc(100% - 14px),#000 98%,#0000) -7px 0/28px 100%,linear-gradient(#000 0 0) 0 0/100% calc(100% - 14px) no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+h1{margin-right:auto;font-size:25px;background:var(--bg);border-radius:10px;padding:9px 13px}
+main{max-width:960px;margin:auto}.plein{background:var(--plein);color:#fff;border-radius:12px;padding:10px 16px;font-weight:600}.plein:disabled{opacity:.5}
+.bloc{padding:8px 16px}.idee{width:100%;background:#8dc63f;color:#1c1a1f;border-radius:14px;padding:13px 16px;font-weight:700;font-size:18px;text-align:left}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:18px 12px;padding:10px 16px;align-items:start}
+.plat{text-align:left;padding:0;font-weight:600;font-size:15px;line-height:1.25}.plat small{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:3px}
+.img{display:grid;place-items:center;aspect-ratio:4/3;border-radius:14px;overflow:hidden;margin-bottom:8px;width:100%}.img svg{width:74%;max-height:88%}.img img{width:100%;height:100%;object-fit:cover}
+.haut{position:relative}.haut .img{border-radius:0;aspect-ratio:16/10;max-height:52vh;margin:0}
+.rond{position:absolute;background:var(--bg);border-radius:12px;padding:8px 14px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+.in{padding:18px 18px 110px;max-width:680px;margin:auto}.in h2{font-size:25px}.in h3{font-size:18px;margin:24px 0 8px}
+.lien{color:var(--orange);text-decoration:underline;text-underline-offset:3px;padding:8px 0;display:inline-block}
+.pers{display:flex;align-items:center;gap:6px;margin:8px 0 4px;font-weight:600}.pers button{width:44px;border:1px solid var(--soft);border-radius:12px;font-size:22px}.pers output{min-width:34px;text-align:center;font-size:22px}
+.gris{color:var(--soft);font-size:14px;margin:4px 0}.ing{list-style:none;margin:8px 0 0;padding:0}
+.ing label{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;min-height:46px;border-bottom:1px solid var(--line);cursor:pointer}.ing input{width:22px;height:22px;accent-color:var(--plein);padding:0}.ing label:has(input:not(:checked)){color:var(--soft)}
+.q{color:var(--rose);font-weight:500;white-space:nowrap}.etapes{padding-left:22px;margin:0}.etapes li{margin-bottom:8px}
+.pied{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:2}.pied .plein{display:block;width:100%;max-width:644px;margin:auto;font-size:17px}
+.mot{position:fixed;left:14px;right:14px;max-width:620px;margin:auto;bottom:calc(82px + env(safe-area-inset-bottom));background:#1c1a1f;color:#fff;border-radius:14px;padding:14px 16px;z-index:3}
+form label,.choix{display:block;margin:14px 0 6px}.onglets{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--soft);border-radius:12px;overflow:hidden}.onglets [aria-pressed=true]{background:var(--sel);font-weight:700}
+.err{color:var(--orange);margin:10px 0 0}.liste{display:block;width:100%;text-align:left;border:1px solid var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0}.liste small{display:block;color:var(--soft)}
+.bas{padding:20px 16px 30px;text-align:center;color:var(--soft);font-size:14px}.bas button{font-size:14px}
+</style></head><body>
+<header class="tete"><h1>Sur la nappe</h1><button class="plein" data-a="ajout" id="bAjout" hidden>Ajouter</button></header>
+<main id="app"><p class="bloc gris">Un instant…</p></main>
+<div class="mot" id="mot" role="status" hidden></div>
+<script type="module">
+const FB="https://www.gstatic.com/firebasejs/13.1.0/firebase-";
+const CONFIG={
+  apiKey: "AIzaSyCGk8dIiewC2Bc3fpr0vUR_KrDLfigmJIQ",
+  authDomain: "sous-le-tapis.firebaseapp.com",
+  projectId: "sous-le-tapis",
+  storageBucket: "sous-le-tapis.firebasestorage.app",
+  messagingSenderId: "555145609517",
+  appId: "1:555145609517:web:5668068042473281c313a4",
+};
+const K='#1c1a1f',tr=`stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+const D={
+ poisson:c=>`<svg viewBox="0 0 200 120"><path d="M20 62C50 18 110 18 146 56L184 28V94L146 68C110 106 50 106 20 62Z" fill="${c}" ${tr}/><circle cx="52" cy="54" r="6" fill="${K}"/><path d="M76 38q14 24 0 48M100 44q8 8 0 18M118 50q8 8 0 18M100 66q8 8 0 18" fill="none" ${tr}/></svg>`,
+ chou:c=>`<svg viewBox="0 0 200 130"><path d="M30 70q10 50 70 52 60-2 70-52-34 10-70 10T30 70Z" fill="#8dc63f" ${tr}/><path d="M46 80a24 24 0 0 1 8-44 28 28 0 0 1 46-14 28 28 0 0 1 46 14 24 24 0 0 1 8 44q-54 22-108 0Z" fill="${c}" ${tr}/><path d="M72 52q10-10 20 0M106 46q10-10 20 0M88 72q10-10 20 0" fill="none" ${tr}/></svg>`,
+ bol:c=>`<svg viewBox="0 0 200 130"><path d="M44 62q6-34 34-28 20-26 46-4 30-4 32 32" fill="${c}" ${tr}/><circle cx="82" cy="50" r="10" fill="#8dc63f" ${tr}/><path d="M22 62H178Q174 118 126 122H74Q26 118 22 62Z" fill="#b892dd" ${tr}/><path d="M128 44L176 8M140 50L190 20" ${tr}/></svg>`,
+ tube:c=>`<svg viewBox="0 0 200 130">${[22,56,90].map(y=>`<rect x="30" y="${y}" width="140" height="30" rx="15" fill="${c}" ${tr}/><ellipse cx="44" cy="${y+15}" rx="8" ry="10" fill="#8dc63f" ${tr}/>`).join('')}</svg>`,
+ gyoza:c=>`<svg viewBox="0 0 200 130"><path d="M20 98Q28 24 100 24T180 98Q100 122 20 98Z" fill="${c}" ${tr}/><path d="M42 60l16 14M64 40l12 18M92 30l4 20M122 32l-6 20M148 46l-14 16M164 66l-18 10" fill="none" ${tr}/></svg>`};
+const nb=q=>{const a=q>=100?Math.round(q/5)*5:q>=10?Math.round(q):Math.round(q*4)/4||.25;return String(a).replace('.',',')};
+const acc=(q,u)=>/^(gousse|poignée|boîte|pot|tranche|botte|sachet)s?$/.test(u)?u.replace(/s$/,'')+(q>=2?'s':''):u;
+const qte=(q,u)=>q?nb(q)+(u?' '+acc(q,u):''):'';
+// lit une ligne collée telle quelle, en français ou en néerlandais
+const UNITES=[[/^(g|gr|gram(me)?s?)$/i,'g'],[/^(kg|kilo)$/i,'kg'],[/^ml$/i,'ml'],[/^cl$/i,'cl'],[/^dl$/i,'dl'],[/^(l|litres?|liter)$/i,'l'],[/^cm$/i,'cm'],[/^(el|eetlepels?|cs|càs|c\. ?à ?s\.?|cuillères? à soupe)$/i,'c. à s.'],[/^(tl|theelepels?|cc|càc|c\. ?à ?c\.?|cuillères? à café)$/i,'c. à c.'],[/^(teen|tenen|teentjes?|gousses?)$/i,'gousse'],[/^(blik(je)?s?|bo[iî]tes?)$/i,'boîte'],[/^(handjes?|handvol|handje|poignées?)$/i,'poignée'],[/^(pots?|potjes?)$/i,'pot'],[/^(tranches?|plakjes?)$/i,'tranche'],[/^(bottes?|bosjes?|bos)$/i,'botte'],[/^sachets?$/i,'sachet']];
+const FR={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3};
+function lire(s){s=s.replace(/\u00a0/g,' ').trim().replace(/^[-–—•*▢☐]\s*/,'');let m=s.match(/^(\d+(?:[.,]\d+)?)?\s*([½¼¾⅓⅔]|\d+\/\d+)?(?:\s*(?:-|–|à|tot)\s*(\d+(?:[.,]\d+)?))?\s*(.*)$/),q=0,n=s;
+ if(m[1]||m[2]){const d=x=>x?+x.replace(',','.'):0;let a=m[1],f=m[2],reste=m[4];
+  if(!f){const z=s.match(/^(\d+)\/(\d+)\s*(.*)$/);if(z){a='';f=z[1]+'/'+z[2];reste=z[3]}}
+  q=d(m[3])||d(a)+(f?FR[f]||f.split('/').reduce((x,y)=>x/y):0);n=reste}
+ let u='';if(q)for(const k of [3,2,1]){const w=n.split(/\s+/).slice(0,k).join(' '),h=UNITES.find(x=>x[0].test(w));if(h){u=h[1];n=n.slice(n.split(/\s+/).slice(0,k).join(' ').length).trim().replace(/^(de |d['’]|van )/i,'');break}}
+ return{q,u,n:n||s}}
+
+// Code d'une ou plusieurs recettes : texte simple, un ingrédient par ligne « quantité | unité | nom | maison »
+function lireCodes(s){
+ const blocs=s.replace(/\u00a0/g,' ').split(/^\W*RECETTE\W*$/im).slice(1);if(!blocs.length)return{err:"Ce n'est pas un code de recette : il commence par RECETTE."};
+ const out=[];
+ for(const b of blocs){const p={t:'',p:0,i:[],e:[],l:'',b:''};let z='';
+  for(const l0 of b.split('\n')){const l=l0.trim(),m=l.match(/^(titre|pour|source|note)\s*:\s*(.+)$/i);if(!l||/^`+$/.test(l))continue;
+   if(/^fin$/i.test(l)){z='fin';break}
+   if(/^ingr[ée]dients\s*:?$/i.test(l))z='i';else if(/^pr[ée]paration\s*:?$/i.test(l))z='e';
+   else if(m&&!z){const k=m[1].toLowerCase();if(k==='titre')p.t=m[2];if(k==='pour')p.p=parseInt(m[2])||0;if(k==='note')p.b=m[2];if(k==='source')p.l=url(m[2])}
+   else if(z==='i'){const c=l.replace(/^[-–—•*]\s*/,'').split('|').map(x=>x.trim());if(c.length<3||!c[2])return{err:"Ligne d'ingrédient incomplète : "+l};p.i.push({q:+c[0].replace(',','.')||0,u:c[1],n:c[2],m:/maison/i.test(c[3]||'')})}
+   else if(z==='e')p.e.push(l.replace(/^(\d+[.)]|[-–—•*])\s*/,''))}
+  if(z!=='fin')return{err:(p.t?'« '+p.t+' » : ':'')+"il manque la fin du code. Le copier en entier, jusqu'à FIN."};
+  if(!p.t||!p.p)return{err:'Il manque le titre ou le nombre de personnes.'};
+  out.push(p)}
+ return{l:out}}
+const url=s=>{try{const u=new URL(String(s||'').trim());return /^https?:$/.test(u.protocol)?u.href:''}catch(e){return''}};
+const MAISON=/^(sel|poivre|huile|sucre|sauce soja|zout|peper|olie|suiker|sojasaus|olijfolie)\b/i;
+function dessin(p){const t=p.t.toLowerCase(),x=t+' '+(p.i||[]).map(y=>y.n).join(' ').toLowerCase(),d=/gyoza|ravioli/.test(t)?'gyoza':/cannelloni|lasagne/.test(t)?'tube':/chou-fleur|brocoli|bloemkool/.test(t)?'chou':/saumon|\bbar\b|dorade|raie|poisson|cabillaud|maquereau|truite|zalm|\bvis\b/.test(x)?'poisson':'bol';
+ let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return{d,c:['#f2c878','#f0a35e','#f6d9c2','#b9cdd8'][h%4],f:['#7a4fa8','#2f6f7c','#d9643a','#4c7a19','#34495a','#d99a2b'][h%6]}}
+
+// ---------- la liste de courses de Sous le tapis ----------
+// Un article y est { id, base:{ t, q, by, at }, edits, done }. On n'ajoute ou ne change que des articles, dans une
+// transaction : ni les membres, ni les noms, ni le titre, et aucun article n'est jamais retiré (règle des invités).
+const norme=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/\s+/g,' ').trim();   // comme coursesNorm
+const maj1=t=>t.charAt(0).toLocaleUpperCase('fr')+t.slice(1);
+const nouvelId=()=>'t'+Date.now().toString(36).slice(-5)+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>(b%36).toString(36)).join('');
+function sommeQ(a,b){if(!a||!b)return a||b||'';const R=/^(\d+(?:,\d+)?)\s*(.*)$/,x=a.match(R),y=b.match(R);
+ if(x&&y&&!/[+]/.test(a)&&acc(1,x[2])===acc(1,y[2])){const s=+x[1].replace(',','.')+ +y[1].replace(',','.');return String(Math.round(s*100)/100).replace('.',',')+(x[2]?' '+acc(s,x[2]):'')}
+ return a+' + '+b}
+export function ajouterAuxCourses(L,arts,uid,now=Date.now()){
+ const items=(L.items||[]).map(x=>({...x})),order=Array.isArray(L.order)?[...L.order]:null;let hist=[...(L.history||[])];
+ for(const {t,q} of arts){const n=norme(t);if(!n)continue;
+  const k=items.findIndex(s=>{const e=s.edits||{},b=s.base||{};return !e.deleted&&!(e.waiting!==undefined?e.waiting:b.waiting)&&norme(e.t!==undefined?e.t:b.t)===n});
+  if(k>=0){const s=items[k],e={...(s.edits||{})},vieux=e.q!==undefined?e.q:(s.base.q||'');
+   if(s.done){s.done=false;delete s.checkedAt;delete e.doneBy;if(q!==vieux)e.q=q}else{const x=sommeQ(vieux,q);if(x!==vieux)e.q=x}
+   if(Object.keys(e).length)s.edits=e;else delete s.edits}
+  else{const b={t,by:uid,at:now};if(q)b.q=q;const s={id:nouvelId(),base:b};items.push(s);if(order)order.push(s.id)}
+  hist=hist.filter(x=>norme(x)!==n);hist.push(maj1(t))}
+ const out={items,hasItems:true,history:hist.slice(-300)};if(order)out.order=order;return out}
+
+// ---------- état ----------
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const lit=k=>{try{return localStorage.getItem('nappe:'+k)}catch(e){return null}},ecrit=(k,v)=>{try{localStorage.setItem('nappe:'+k,v)}catch(e){}};
+let fb,auth,db,user,stop,plats=null,listes=null,liste=null,photos={},vue=null,pers=4,off=new Set(),cherche='',ajout='',edit=false,hasard=null,suppr=false,envoi=false,choix=false,souci='',attente=false,motT;
+const img=(p,grand)=>{const s=(grand&&photos[p.id])||p.mini;return /^data:image\/jpeg;base64,[\w+/=]+$/.test(s||'')?`<span class="img"><img src="${s}" alt=""></span>`:`<span class="img" style="background:${/^#[\da-f]{6}$/i.test(p.f)?p.f:'#34495a'}">${(D[p.d]||D.bol)(/^#[\da-f]{6}$/i.test(p.c)?p.c:'#f2c878')}</span>`};
+const dit=(t,ms=5000)=>{$('mot').textContent=t;$('mot').hidden=false;clearTimeout(motT);motT=setTimeout(()=>$('mot').hidden=true,ms)};
+const err=t=>{const e=document.querySelector('.err');if(e){e.textContent=t;e.hidden=false}else dit(t)};
+const actuel=()=>plats&&plats.find(p=>p.id===vue);
+const cercle=()=>liste?liste.members:[user.uid];
+const avec=L=>{const n=L.members.filter(m=>m!==user.uid).map(m=>L.names&&L.names[m]).filter(Boolean);return L.members.length<2?'pas partagée':'partagée'+(n.length?' avec '+n.join(', '):'')};
+const lignes=(i,r=1)=>(i||[]).map(x=>(qte(x.q*r,x.u)+' '+x.n).trim()).join('\n');
+
+// ---------- écrans ----------
+function form(p){return `<form data-f="plat"><label for="nT">Nom du plat</label><input id="nT" value="${E(p?.t)}"><label for="nP">Pour combien de personnes</label><input id="nP" type="number" min="1" max="50" inputmode="numeric" value="${p?.p||4}">
+ <label for="nI">Ingrédients : un par ligne</label><textarea id="nI" rows="7" placeholder="500 g de saumon&#10;2 el sojasaus&#10;1 citron vert">${E(lignes(p?.i))}</textarea><label for="nE">Préparation : une étape par ligne</label><textarea id="nE" rows="6">${E((p?.e||[]).join('\n'))}</textarea>
+ <label for="nL">Lien (facultatif)</label><input id="nL" inputmode="url" autocapitalize="off" value="${E(p?.l)}"><p class="err" role="alert" hidden></p><p><button class="plein">${p?'Enregistrer':'Ajouter au carnet'}</button> <button type="button" class="lien" data-a="annule">Annuler</button></p></form>`}
+function grille(){const n=norme(cherche),l=plats.filter(p=>norme(p.t+' '+(p.i||[]).map(x=>x.n).join(' ')).includes(n));
+ return l.map(p=>`<button class="plat" data-a="ouvre" data-v="${E(p.id)}">${img(p)}${E(p.t)}<small>${p.i?.length?p.i.length+' ingrédients':'Ingrédients à noter'}</small></button>`).join('')||`<p class="gris">${plats.length?'Aucun plat trouvé.':'Le carnet est vide. « Ajouter » pour y mettre un premier plat.'}</p>`}
+function dessine(){attente=false;$('bAjout').hidden=!user||!plats||!!vue||!!ajout||choix;const a=$('app');
+ if(!user){a.innerHTML=user===undefined?'<p class="bloc gris">Un instant…</p>':`<div class="in"><h2>Se connecter</h2><p>Avec le même compte que « Sous le tapis ».</p><button class="plein" data-a="google">Continuer avec Google</button>
+  <form data-f="login"><label for="mail">Ou avec une adresse e-mail</label><input id="mail" type="email" autocomplete="username" autocapitalize="off"><label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password"><p class="err" role="alert" hidden></p><p><button class="plein">Se connecter</button> <button type="button" class="lien" data-a="oubli">Mot de passe oublié ?</button></p></form></div>`;return}
+ if(souci){a.innerHTML=`<div class="in"><p>${E(souci)}</p><button class="plein" data-a="relance">Réessayer</button> <button class="lien" data-a="sortir">Se déconnecter</button></div>`;return}
+ if(!plats||!listes){a.innerHTML='<p class="bloc gris">Le carnet arrive…</p>';return}
+ if(choix){a.innerHTML=`<div class="in"><h2>Quelle liste de courses ?</h2><p>Les ingrédients iront dans cette liste de « Sous le tapis ». Les plats ajoutés seront partagés avec les mêmes personnes.</p>${listes.map(L=>`<button class="liste" data-a="liste" data-v="${E(L.id)}">${E(L.title||'Sans titre')}<small>${E(avec(L))}</small></button>`).join('')||'<p class="gris">Aucune liste de courses trouvée sur ce compte. Dans « Sous le tapis », c\'est une liste avec le petit panier.</p>'}<button class="lien" data-a="annule">${listes.length?'Plus tard':'Continuer sans liste'}</button></div>`;return}
+ if(ajout){a.innerHTML=`<div class="in"><div class="onglets"><button data-a="mode" data-v="main" aria-pressed="${ajout==='main'}">À la main</button><button data-a="mode" data-v="code" aria-pressed="${ajout==='code'}">Code de Claude</button></div>${ajout==='main'?form():`<form data-f="code"><label for="code">Coller le code en entier (une ou plusieurs recettes)</label><textarea id="code" rows="10"></textarea><p class="err" role="alert" hidden></p><p><button class="plein">Ajouter au carnet</button> <button type="button" class="lien" data-a="annule">Annuler</button></p></form>`}</div>`;return}
+ const p=actuel();
+ if(!p){vue=null;a.innerHTML=`${plats.length>1?'<div class="bloc"><button class="idee" data-a="idee">On mange quoi ?</button></div>':''}${plats.length>5?`<div class="bloc"><input id="ch" type="search" aria-label="Chercher" placeholder="Un plat ou un ingrédient" value="${E(cherche)}"></div>`:''}<div class="grille" id="gr">${grille()}</div>
+  <div class="bas">Courses : ${liste?E(liste.title)+', '+E(avec(liste)):'aucune liste choisie'} <button class="lien" data-a="choisir">Changer</button><br>${E(user.email)} <button class="lien" data-a="sortir">Se déconnecter</button><br>v0.1</div>`;return}
+ if(edit){a.innerHTML=`<div class="in"><h2>Modifier</h2>${form(p)}<p>${suppr?'<button class="plein" data-a="efface">Vraiment supprimer, pour tout le monde</button>':'<button class="lien" data-a="suppr">Supprimer ce plat</button>'}</p></div>`;return}
+ const i=p.i||[],n=i.filter((_,k)=>!off.has(k)).length;
+ a.innerHTML=`<div class="haut">${img(p,1)}<button class="rond" style="left:12px;top:12px" data-a="retour">Retour</button>${hasard===p.id?'<button class="rond" style="right:12px;top:12px" data-a="idee">Une autre idée</button>':''}<label class="rond" style="right:12px;bottom:12px">${p.mini?'Changer la photo':'Ajouter une photo'}<input type="file" id="photo" accept="image/*" hidden></label></div>
+ <div class="in"><h2>${E(p.t)}</h2>${url(p.l)?`<a class="lien" href="${E(url(p.l))}" target="_blank" rel="noopener">Recette d'origine, ${E(new URL(p.l).hostname.replace('www.',''))}</a>`:''}
+ <div class="pers">Pour <button data-a="moins" aria-label="Une personne de moins">−</button><output>${pers}</output><button data-a="plus" aria-label="Une personne de plus">+</button> ${pers>1?'personnes':'personne'}</div>${p.b?`<p class="gris">${E(p.b)}</p>`:''}
+ ${i.length?`<ul class="ing">${i.map((x,k)=>`<li><label><input type="checkbox" data-k="${k}" ${off.has(k)?'':'checked'}><span>${E(x.n)}</span><span class="q">${E(qte(x.q*pers/p.p,x.u))}</span></label></li>`).join('')}</ul>${i.some(x=>x.m)?`<p class="gris">Décoché d'office : ce qu'on a souvent à la maison.</p>`:''}`:'<p>Pas encore d\'ingrédients. Les noter une fois suffit, ils seront retenus.</p>'}
+ ${p.e?.length?`<h3>Préparation</h3><ol class="etapes">${p.e.map(x=>`<li>${E(x)}</li>`).join('')}</ol>`:''}<h3><label for="fac">Nos notes</label></h3><textarea id="fac" rows="4" placeholder="Les astuces, ce qu'on change la prochaine fois">${E(p.fac)}</textarea>
+ <p><button class="lien" data-a="modif">${i.length?'Modifier ce plat':'Noter les ingrédients'}</button></p></div>
+ ${i.length?`<div class="pied"><button class="plein" data-a="envoie" ${n&&!envoi?'':'disabled'}>${envoi?'Envoi…':n?`Envoyer ${n} article${n>1?'s':''} aux courses`:'Rien à envoyer'}</button></div>`:''}`}
+// un changement arrivé d'ailleurs n'efface jamais ce qu'on est en train d'écrire
+const enSaisie=()=>edit||!!ajout||(document.activeElement&&document.activeElement.matches('input:not([type=checkbox]),textarea'));
+const recu=()=>{if(enSaisie()&&plats)attente=true;else dessine()};
+addEventListener('focusout',()=>setTimeout(()=>{if(attente&&!enSaisie())dessine()},60));
+
+// ---------- Firebase ----------
+const R=()=>fb.collection(db,'recettes'),rd=id=>fb.doc(db,'recettes',id),pd=id=>fb.doc(db,'recettes_photos',id);
+const panne=e=>{console.error(e);dit(e&&e.code==='permission-denied'?'Refusé par la base en ligne : ce plat ou cette liste n\'est pas (ou plus) partagé avec ce compte.':'Pas enregistré en ligne. Vérifier le réseau et réessayer.',8000)};
+const maj=(id,o)=>fb.updateDoc(rd(id),{...o,updatedAt:fb.serverTimestamp()}).catch(panne);
+function creer(p){const r=fb.doc(R());fb.setDoc(r,{t:p.t,p:p.p,i:p.i||[],e:p.e||[],l:p.l||'',b:p.b||'',fac:'',...dessin(p),owner:user.uid,members:cercle(),createdAt:Date.now(),updatedAt:fb.serverTimestamp()}).catch(panne);return r.id}
+async function chargeListes(){const s=await fb.getDocs(fb.query(fb.collection(db,'lists'),fb.where('members','array-contains',user.uid)));listes=[];
+ s.forEach(d=>{const L=d.data();if(L.type==='courses'&&L.deleted==null)listes.push({id:d.id,title:L.title,members:L.members,names:L.names})});
+ const g=lit('liste'),part=listes.filter(L=>L.members.length>1);liste=listes.find(L=>L.id===g)||(part.length===1?part[0]:null);
+ if(!liste&&g!=='aucune')choix=true}
+async function brancher(){souci='';dessine();try{await chargeListes();
+  if(stop)stop();stop=fb.onSnapshot(fb.query(R(),fb.where('members','array-contains',user.uid)),s=>{const l=[];s.forEach(d=>l.push({...d.data(),id:d.id}));l.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));plats=l;recu()},casse)}catch(e){casse(e)}}
+const casse=e=>{console.error(e);souci=e&&e.code==='permission-denied'?'Le carnet n\'est pas encore ouvert dans Firebase : les nouvelles règles sont à coller dans la console.':'Le carnet ne répond pas. Vérifier le réseau.';dessine()};
+async function ouvrePhoto(id){const p=actuel();if(!p||!p.mini||photos[id])return;try{const s=await fb.getDoc(pd(id));if(s.exists()){photos[id]=s.data().data;if(vue===id&&!enSaisie()){const i=document.querySelector('.haut .img');if(i)i.outerHTML=img(p,1)}}}catch(e){}}
+function ouvre(id){vue=id;edit=suppr=false;const p=actuel();pers=p.p||4;off=new Set((p.i||[]).flatMap((x,k)=>x.m?[k]:[]));dessine();scrollTo(0,0);ouvrePhoto(id)}
+const ERR={'auth/invalid-credential':'Adresse ou mot de passe incorrect.','auth/wrong-password':'Mot de passe incorrect.','auth/user-not-found':'Aucun compte à cette adresse.','auth/invalid-email':'Adresse e-mail à vérifier.','auth/missing-password':'Il manque le mot de passe.','auth/missing-email':'Il manque l\'adresse.','auth/too-many-requests':'Trop d\'essais, attendre quelques minutes.','auth/popup-blocked':'La fenêtre Google a été bloquée par le navigateur.','auth/network-request-failed':'Pas de réseau.'};
+const errAuth=e=>{if(!/popup-closed|cancelled-popup/.test(e.code||''))err(ERR[e.code]||'La connexion n\'a pas marché ('+(e.code||'erreur')+').')};
+
+const A={google(){fb.signInWithPopup(auth,new fb.GoogleAuthProvider()).catch(errAuth)},oubli(){fb.sendPasswordResetEmail(auth,$('mail').value.trim()).then(()=>err('Un e-mail est parti pour choisir un nouveau mot de passe (regarder aussi dans les indésirables).')).catch(errAuth)},
+ sortir(){fb.signOut(auth)},relance(){brancher()},choisir(){choix=true;dessine();scrollTo(0,0)},liste(v){liste=listes.find(L=>L.id===v);ecrit('liste',v);choix=false;dessine()},
+ ajout(){ajout='main';dessine();scrollTo(0,0)},mode(v){ajout=v;dessine()},annule(){if(choix){choix=false;if(!liste)ecrit('liste','aucune')}ajout='';edit=suppr=false;dessine()},
+ ouvre(v){hasard=null;ouvre(v)},retour(){vue=null;hasard=null;dessine();scrollTo(0,0)},
+ idee(){const l=plats.filter(p=>p.id!==vue).sort((a,b)=>(a.envoye||0)-(b.envoye||0)).slice(0,Math.max(3,Math.ceil(plats.length*.6))),p=l[Math.floor(Math.random()*l.length)];hasard=p.id;ouvre(p.id)},   // surtout ce qu'on n'a plus fait depuis longtemps
+ plus(){pers=Math.min(50,pers+1);dessine()},moins(){pers=Math.max(1,pers-1);dessine()},modif(){edit=true;dessine();scrollTo(0,0)},suppr(){suppr=true;dessine();scrollTo(0,document.body.scrollHeight)},
+ efface(){const id=vue;vue=null;edit=suppr=false;fb.deleteDoc(rd(id)).then(()=>fb.deleteDoc(pd(id)).catch(()=>{})).catch(panne);dessine()},
+ async envoie(){if(envoi)return;if(!liste){choix=true;dessine();return}const p=actuel(),arts=p.i.filter((_,k)=>!off.has(k)).map(x=>({t:maj1(x.n),q:qte(x.q*pers/p.p,x.u)}));envoi=true;dessine();
+  try{const ref=fb.doc(db,'lists',liste.id);await fb.runTransaction(db,async tx=>{const s=await tx.get(ref);if(!s.exists()||s.data().deleted!=null)throw Object.assign(new Error('liste'),{code:'liste-absente'});tx.update(ref,{...ajouterAuxCourses(s.data(),arts,user.uid),updatedAt:fb.serverTimestamp()})});
+   dit(arts.length+(arts.length>1?' articles envoyés':' article envoyé')+' dans « '+liste.title+' ».');maj(p.id,{envoye:Date.now()});off=new Set(p.i.map((_,k)=>k))}
+  catch(e){if(e.code==='liste-absente'){liste=null;choix=true;dit('Cette liste n\'existe plus : en choisir une autre.');await chargeListes().catch(()=>{})}else panne(e)}
+  envoi=false;dessine()}};
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+let facT;const gardeNote=()=>{const t=$('fac');clearTimeout(facT);const p=actuel();if(t&&p&&t.value!==(p.fac||''))maj(p.id,{fac:t.value})};
+addEventListener('input',e=>{if(e.target.id==='ch'){cherche=e.target.value;$('gr').innerHTML=grille()}if(e.target.id==='fac'){clearTimeout(facT);facT=setTimeout(gardeNote,900)}});
+addEventListener('focusout',e=>{if(e.target.id==='fac')gardeNote()});
+addEventListener('change',e=>{const t=e.target;if(t.dataset.k){const k=+t.dataset.k;t.checked?off.delete(k):off.add(k);dessine()}
+ if(t.id==='photo'&&t.files[0]){const id=vue,u=URL.createObjectURL(t.files[0]),i=new Image;i.onerror=()=>dit('Cette image ne peut pas être lue.');
+  i.onload=()=>{const j=(m,q)=>{const r=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
+   const g=j(1100,.72),p=plats.find(x=>x.id===id);URL.revokeObjectURL(u);if(!p)return;photos[id]=g;
+   fb.setDoc(pd(id),{data:g,owner:p.owner,members:p.members,updatedAt:fb.serverTimestamp()}).then(()=>maj(id,{mini:j(420,.68)})).catch(panne)};i.src=u}});
+addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f;
+ if(f==='login')fb.signInWithEmailAndPassword(auth,$('mail').value.trim(),$('mdp').value).catch(errAuth);
+ if(f==='code'){const r=lireCodes($('code').value);if(r.err)return err(r.err);let neufs=0;
+  for(const p of r.l){const x=plats.find(y=>norme(y.t)===norme(p.t));if(x)maj(x.id,{p:p.p,i:p.i,e:p.e,b:p.b,...(p.l?{l:p.l}:{})});else{creer(p);neufs++}}
+  ajout='';dessine();dit(r.l.length>1?`${neufs} plats ajoutés${r.l.length>neufs?`, ${r.l.length-neufs} mis à jour`:''}.`:neufs?'Plat ajouté.':'Plat mis à jour, photo et notes gardées.')}
+ if(f==='plat'){const t=$('nT').value.trim();if(!t)return err('Il manque le nom du plat.');const p=edit&&actuel(),n=Math.min(50,Math.max(1,parseInt($('nP').value)||4));
+  const brut=$('nI').value,i=p&&brut===lignes(p.i)?p.i:brut.split('\n').map(lire).filter(x=>x.n).map(x=>{const v=(p?.i||[]).find(y=>norme(y.n)===norme(x.n));return{...x,m:v?!!v.m:MAISON.test(x.n)}});
+  const o={t,p:n,i,e:$('nE').value.split('\n').map(x=>x.trim().replace(/^(?:(?:stap|étape)\s*)?\d+\s*[.):]\s*|^[-–—•*]\s*/i,'')).filter(Boolean),l:url($('nL').value)};
+  document.activeElement?.blur();if(p){maj(p.id,o);Object.assign(p,o);edit=false;ouvre(p.id)}else{const id=creer(o);ajout='';vue=null;plats.unshift({...o,...dessin(o),id});ouvre(id)}}});
+
+try{const [a,b,c]=await Promise.all(['app','auth','firestore'].map(n=>import(FB+n+'.js')));fb={...a,...b,...c};const app=fb.initializeApp(CONFIG);auth=fb.getAuth(app);auth.languageCode='fr';
+ try{db=fb.initializeFirestore(app,{localCache:fb.persistentLocalCache({tabManager:fb.persistentMultipleTabManager()})})}catch(e){db=fb.getFirestore(app)}
+ fb.onAuthStateChanged(auth,u=>{user=u||null;if(user)brancher();else{if(stop)stop();stop=null;plats=listes=liste=vue=null;photos={};ajout='';edit=choix=false;souci='';dessine()}})}
+catch(e){console.error(e);$('app').innerHTML='<div class="in"><p>L\'appli n\'a pas pu démarrer. Vérifier le réseau, puis la rouvrir.</p></div>'}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
